@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoSazón B2B v2.0 — Plataforma Operativa y Piloto</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">ECO</span>
+      <div>
+        <strong>EcoSazón B2B</strong>
+        <small>Suscripción Circular · Modelo v2.0</small>
+      </div>
+    </div>
+    <nav class="nav-tabs" id="navTabs">
+      <button class="tab-btn active" data-tab="registro">1. Registro Mermas</button>
+      <button class="tab-btn" data-tab="simulador">2. Simulador Ahorro</button>
+      <button class="tab-btn" data-tab="capacitacion">3. Cocina con Propósito</button>
+      <button class="tab-btn" data-tab="sello">4. Sello Zero Waste</button>
+      <button class="tab-btn" data-tab="test">5. Test Usuario</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- PANTALLA 1: REGISTRO DIARIO DE MERMAS (<60s, UN SOLO CAMPO) -->
+    <section id="registro" class="panel active">
+      <div class="panel-header">
+        <div>
+          <h1>Registro Diario de Mermas Limpias</h1>
+          <p>Ajuste v2: un solo campo de kilos por día para registrar en menos de 60 segundos.</p>
+        </div>
+        <div class="timer-box">
+          <span>Cronómetro sesión</span>
+          <strong id="timerDisplay">00s</strong>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Ingreso rápido del día</h2>
+          <form id="mermaForm">
+            <label for="kgInput">Kilos de mermas vegetales limpias hoy (kg)</label>
+            <input type="number" id="kgInput" step="0.5" min="0.5" max="500" value="32" required />
+
+            <div class="quick-chips">
+              <button type="button" class="chip" data-kg="10">+10 kg</button>
+              <button type="button" class="chip" data-kg="20">+20 kg</button>
+              <button type="button" class="chip" data-kg="32">Base 1.600 rac. (32 kg)</button>
+            </div>
+
+            <button type="submit" class="btn-primary">Guardar registro y detener cronómetro</button>
+          </form>
+          <p id="registroFeedback" class="feedback"></p>
+        </div>
+
+        <div class="card">
+          <h2>Conversión estimada del día</h2>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <span>Sazonador deshidratado (~12%)</span>
+              <strong id="polvoOutput">3.84 kg</strong>
+            </div>
+            <div class="kpi">
+              <span>Ahorro estimado hoy</span>
+              <strong id="ahorroDiaOutput">$80.000 CLP</strong>
+            </div>
+          </div>
+          <h3>Últimos registros</h3>
+          <ul id="historialMermas" class="history-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: SIMULADOR DE AHORRO MENSUAL Y PILOTO 4 SEMANAS -->
+    <section id="simulador" class="panel">
+      <div class="panel-header">
+        <div>
+          <h1>Simulador de Ahorro y Suscripción Escalonada</h1>
+          <p>Plan Básico ($390.000) hasta 800 raciones · Plan Completo ($650.000) sobre 800 raciones.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Parámetros del casino</h2>
+          <label for="racionesInput">Raciones diarias promedio</label>
+          <input type="range" id="racionesInput" min="500" max="3000" step="50" value="1600" />
+          <div class="range-value"><strong id="racionesLabel">1.600</strong> raciones/día</div>
+
+          <label for="diasMesInput">Días operativos al mes</label>
+          <input type="number" id="diasMesInput" min="15" max="30" value="22" />
+
+          <label for="kgDiaSimInput">Mermas limpias promedio por día (kg)</label>
+          <input type="number" id="kgDiaSimInput" min="5" max="300" step="1" value="32" />
+
+          <button type="button" id="pilotoBtn" class="btn-secondary">
+            Solicitar Piloto Gratuito de 4 Semanas
+          </button>
+          <p id="pilotoMsg" class="feedback"></p>
+        </div>
+
+        <div class="card">
+          <h2>Proyección mensual (CLP)</h2>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <span>Plan asignado</span>
+              <strong id="planAsignado">Plan Completo</strong>
+            </div>
+            <div class="kpi">
+              <span>Cuota mensual</span>
+              <strong id="cuotaMensual">$650.000</strong>
+            </div>
+            <div class="kpi">
+              <span>Ahorro bruto estimado</span>
+              <strong id="ahorroBruto">$2.420.000</strong>
+            </div>
+            <div class="kpi highlight">
+              <span>Ahorro neto mensual</span>
+              <strong id="ahorroNeto">+$1.770.000</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: MÓDULOS DE CAPACITACIÓN "COCINA CON PROPÓSITO" -->
+    <section id="capacitacion" class="panel">
+      <div class="panel-header">
+        <div>
+          <h1>Módulos "Cocina con Propósito"</h1>
+          <p>Capacitación práctica en aprovechamiento, inocuidad HACCP/RSA y dosificación en ollas.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Checklist de módulos para manipuladoras</h2>
+          <div id="modulosList" class="checklist"></div>
+          <p class="progress-text">Avance de capacitación: <strong id="avanceCapacitacion">0%</strong></p>
+        </div>
+
+        <div class="card">
+          <h2>Dosificador para ollas de gran volumen</h2>
+          <label for="litrosOlla">Volumen de preparación (litros)</label>
+          <input type="number" id="litrosOlla" min="10" max="500" value="100" />
+          <div class="kpi-grid">
+            <div class="kpi">
+              <span>Sazonador circular (8 g/L)</span>
+              <strong id="gramosSazonador">800 g</strong>
+            </div>
+            <div class="kpi">
+              <span>Reducción sal añadida</span>
+              <strong>-25%</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 4: AVANCE HACIA EL SELLO ZERO WASTE CASINO -->
+    <section id="sello" class="panel">
+      <div class="panel-header">
+        <div>
+          <h1>Sello Zero Waste Casino</h1>
+          <p>Indicadores consolidados para licitaciones institucionales y escolares.</p>
+        </div>
+        <button type="button" id="printBtn" class="btn-primary">Imprimir / Guardar Reporte</button>
+      </div>
+
+      <div class="card">
+        <div class="kpi-grid">
+          <div class="kpi">
+            <span>Mermas acumuladas</span>
+            <strong id="selloKg">32.0 kg</strong>
+          </div>
+          <div class="kpi">
+            <span>CO₂e evitado aprox.</span>
+            <strong id="selloCo2">80.0 kg CO₂e</strong>
+          </div>
+          <div class="kpi">
+            <span>Estado de certificación</span>
+            <strong id="selloEstado">En proceso (65%)</strong>
+          </div>
+        </div>
+        <ul class="criteria-list">
+          <li>✓ Registro diario continuo de mermas vegetales limpias</li>
+          <li>✓ Capacitación "Cocina con Propósito" aplicada al equipo</li>
+          <li>✓ Validación de inocuidad y trazabilidad en raciones</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PANTALLA 5: FORMULARIO DE TEST DE USUARIO (LEAN EXPERIMENTATION) -->
+    <section id="test" class="panel">
+      <div class="panel-header">
+        <div>
+          <h1>Test de Usuario — Usabilidad y Valor Percibido</h1>
+          <p>Criterios: tiempo ≤ 60s · Facilidad ≥ 4.0 · Utilidad ≥ 4.0 · Disposición a pagar ≥ 3.5</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Registrar nueva sesión de prueba</h2>
+          <form id="testForm">
+            <label for="testSegundos">Tiempo de registro (segundos)</label>
+            <input type="number" id="testSegundos" min="5" max="300" value="42" required />
+
+            <label for="testFacilidad">Facilidad de uso (1 a 5)</label>
+            <input type="number" id="testFacilidad" min="1" max="5" step="0.1" value="4.5" required />
+
+            <label for="testUtilidad">Utilidad para ahorrar (1 a 5)</label>
+            <input type="number" id="testUtilidad" min="1" max="5" step="0.1" value="4.8" required />
+
+            <label for="testPago">Disposición a pagar suscripción (1 a 5)</label>
+            <input type="number" id="testPago" min="1" max="5" step="0.1" value="3.8" required />
+
+            <button type="submit" class="btn-primary">Agregar resultado al test</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Promedios consolidados (<span id="testCount">3</span> sesiones)</h2>
+          <div id="testMetrics" class="kpi-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
